@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Me - Adamu Umar Bawa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">Adamu U.</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="planner.html">Planner</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Contact Me</h1>
+    
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Full Name" value="Adamu Umar Bawa" required>
+      <input type="email" id="email" placeholder="Email Address" value="a.bawa4407@miva.edu.ng" required>
+      <input type="tel" id="phone" placeholder="Phone Number" value="07075763542" maxlength="11" required>
+      <textarea id="message" rows="6" placeholder="Write your message here..." required></textarea>
+      
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("Message sent successfully! Thank you, Adamu Umar Bawa.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

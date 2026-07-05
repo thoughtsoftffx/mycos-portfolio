@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Planner - Adamu Umar Bawa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">Adamu U.</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="planner.html" class="active">Planner</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h1>Academic Planner</h1>
+    
+    <div class="planner">
+      <h2>Add New Task</h2>
+      <input type="text" id="taskInput" placeholder="Enter task (e.g. Submit assignment by Friday)">
+      <button onclick="addTask()" class="btn">Add Task</button>
+
+      <h2>My Tasks</h2>
+      <ul id="taskList"></ul>
+    </div>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+
+    function renderTasks() {
+      const taskList = document.getElementById('taskList');
+      taskList.innerHTML = '';
+      
+      tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <input type="checkbox" ${task.completed ? 'checked' : ''} 
+                 onchange="toggleComplete(${index})">
+          <span style="text-decoration: ${task.completed ? 'line-through' : 'none'}">
+            ${task.text}
+          </span>
+          <button onclick="deleteTask(${index})" style="margin-left: 10px; color: red;">Delete</button>
+        `;
+        taskList.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      if (input.value.trim() === '') return;
+      
+      tasks.push({
+        text: input.value.trim(),
+        completed: false
+      });
+      
+      input.value = '';
+      saveTasks();
+      renderTasks();
+    }
+
+    function toggleComplete(index) {
+      tasks .completed = !tasks .completed;
+      saveTasks();
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
+    }
+
+    function saveTasks() {
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+
+    // Load tasks when page opens
+    renderTasks();
+  </script>
+</body>
+</html>
